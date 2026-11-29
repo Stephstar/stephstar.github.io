@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odong Stephen | Biomedical Engineer & Health-Tech Innovator</title>
+    <title>Odong Stephen | Biomedical Engineer &amp; Health-Tech Innovator</title>
     <meta name="description" content="Portfolio of Odong Stephen — Biomedical Engineering student at Mbarara University of Science and Technology, Uganda. Building healthcare technologies for underserved communities.">
-    <meta name="theme-color" content="#141413">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
     <link rel="icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
-    <!-- ===== OPEN GRAPH ===== -->
+    <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+
     <meta property="og:title" content="Odong Stephen | Biomedical Engineer &amp; Health-Tech Innovator">
     <meta property="og:description" content="Biomedical Engineering student at MUST, Uganda. Building healthcare technologies for underserved communities through medical imaging, AI, AR/VR, and telemedicine.">
     <meta property="og:image" content="https://stephstar.github.io/portfolio/og.png">
@@ -26,1180 +25,32 @@
     <meta name="twitter:title" content="Odong Stephen | Biomedical Engineer &amp; Health-Tech Innovator">
     <meta name="twitter:description" content="Building healthcare technologies for underserved communities.">
     <meta name="twitter:image" content="https://stephstar.github.io/portfolio/og.png">
+
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
-    <style>
-        /* ===== RESET & BASE ===== */
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-            transition: background-color 0.4s ease, color 0.4s ease;
-            overflow-x: hidden;
-        }
-        img { max-width: 100%; display: block; }
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        ::selection { background: var(--accent); color: var(--bg-primary); }
-
-        /* ===== VARIABLES ===== */
-        :root {
-            --bg-primary: #F5F4F0;
-            --bg-secondary: #EBE9E2;
-            --text-primary: #141413;
-            --text-secondary: #4A4843;
-            --text-muted: #7A786E;
-            --accent: #6B685E;
-            --accent-hover: #55534A;
-            --border: #D1CFC6;
-            --card-bg: #FFFFFF;
-            --shadow: rgba(20,20,19,0.08);
-            --shadow-hover: rgba(20,20,19,0.15);
-            --nav-bg: rgba(245,244,240,0.85);
-            --nav-border: rgba(209,207,198,0.5);
-            --gradient-1: #F5F4F0;
-            --gradient-2: #E8E6DF;
-            --tag-bg: #EBE9E2;
-            --input-bg: #FFFFFF;
-            --input-border: #D1CFC6;
-        }
-        [data-theme="dark"] {
-            --bg-primary: #141413;
-            --bg-secondary: #1C1C1A;
-            --text-primary: #C9C8BF;
-            --text-secondary: #AFACA1;
-            --text-muted: #7A786E;
-            --accent: #BDBBB2;
-            --accent-hover: #D1CFC6;
-            --border: #2E2E2B;
-            --card-bg: #1C1C1A;
-            --shadow: rgba(0,0,0,0.3);
-            --shadow-hover: rgba(0,0,0,0.5);
-            --nav-bg: rgba(20,20,19,0.85);
-            --nav-border: rgba(46,46,43,0.5);
-            --gradient-1: #141413;
-            --gradient-2: #1C1C1A;
-            --tag-bg: #2E2E2B;
-            --input-bg: #1C1C1A;
-            --input-border: #2E2E2B;
-        }
-
-        /* ===== TYPOGRAPHY ===== */
-        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; line-height: 1.25; }
-        .section-title {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-        .section-title-center {
-            text-align: center;
-            display: block;
-        }
-        .section-title-center::after {
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* ===== CONTAINER ===== */
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        .section {
-            padding: 100px 0;
-            transition: background-color 0.6s ease;
-        }
-
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: var(--bg-primary);
-        }
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px var(--shadow-hover);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1.5px solid var(--border);
-        }
-        .btn-secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-        .btn-outline {
-            background: transparent;
-            color: var(--text-secondary);
-            border: 1.5px dashed var(--border);
-        }
-        .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-2px);
-            border-style: solid;
-        }
-
-        /* ===== NAVIGATION ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 16px 0;
-            transition: all 0.3s ease;
-            background: transparent;
-        }
-        .navbar.scrolled {
-            background: var(--nav-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--nav-border);
-            padding: 10px 0;
-        }
-        .nav-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--border);
-            transition: border-color 0.3s ease;
-            flex-shrink: 0;
-        }
-        .nav-logo:hover { border-color: var(--accent); }
-        .nav-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-        .nav-links {
-            display: flex;
-            gap: 32px;
-        }
-        .nav-links a {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            position: relative;
-            transition: color 0.3s ease;
-            padding: 4px 0;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-        .nav-links a:hover { color: var(--text-primary); }
-        .nav-links a:hover::after { width: 100%; }
-        .nav-links a.active { color: var(--text-primary); }
-        .nav-links a.active::after { width: 100%; }
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* Theme Toggle */
-        .theme-toggle {
-            background: none;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            color: var(--text-secondary);
-        }
-        .theme-toggle:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-        .theme-toggle svg { width: 18px; height: 18px; }
-        .theme-toggle .sun-icon { display: none; }
-        .theme-toggle .moon-icon { display: block; }
-        [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
-        [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
-
-        /* Hamburger */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--text-primary);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse at 20% 50%, var(--accent) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, var(--accent) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, var(--accent) 0%, transparent 50%);
-            opacity: 0.04;
-            pointer-events: none;
-            z-index: -1;
-        }
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 0%, var(--bg-primary) 100%);
-            pointer-events: none;
-            z-index: 2;
-        }
-        .hero-three-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.3;
-        }
-        .hero-three-bg canvas {
-            display: block;
-            width: 100% !important;
-            height: 100% !important;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 800px;
-            padding: 0 24px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .hero-title {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-        }
-        .static-headline { display: block; }
-        .rotating-wrapper {
-            display: block;
-            min-height: 1.2em;
-            position: relative;
-        }
-        .rotating-headline {
-            display: inline-block;
-            position: relative;
-            color: var(--accent);
-        }
-        .rotating-headline .text {
-            display: inline-block;
-            animation: fadeInUp 0.5s ease forwards;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeOutDown {
-            from { opacity: 1; transform: translateY(0); }
-            to { opacity: 0; transform: translateY(-20px); }
-        }
-        .hero-tagline {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            min-height: 3em;
-        }
-        .hero-tagline .text {
-            display: inline;
-            animation: fadeInUp 0.5s ease forwards;
-        }
-        .hero-cta {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 100px;
-            background: var(--tag-bg);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-        .hero-badge-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #4CAF50;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        /* ===== ABOUT ===== */
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-        .about-image {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            min-height: 340px;
-            background: var(--tag-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .about-image-placeholder {
-            font-size: 5rem;
-            font-weight: 700;
-            color: var(--accent);
-            font-family: 'Space Grotesk', sans-serif;
-            opacity: 0.25;
-        }
-        .about-text p {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            line-height: 1.8;
-        }
-        .about-text p:first-child { color: var(--text-primary); font-size: 1.1rem; }
-        .about-quote {
-            margin-top: 0.5rem;
-            padding: 20px 28px;
-            border-left: 3px solid var(--accent);
-            background: var(--card-bg);
-            border-radius: 0 12px 12px 0;
-        }
-        .about-quote p {
-            font-style: italic;
-            font-size: 1rem;
-            margin-bottom: 0;
-            color: var(--text-primary);
-        }
-        .about-quote cite {
-            font-style: normal;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-            display: block;
-        }
-
-        /* ===== SKILLS ===== */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .skill-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
-            transition: all 0.3s ease;
-        }
-        .skill-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px var(--shadow-hover);
-            border-color: var(--accent);
-        }
-        .skill-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: var(--tag-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-        .skill-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-        }
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .skill-tag {
-            padding: 6px 14px;
-            border-radius: 100px;
-            background: var(--tag-bg);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-        .skill-tag:hover {
-            background: var(--accent);
-            color: var(--bg-primary);
-        }
-
-        /* ===== EXPERIENCE ===== */
-        .timeline {
-            position: relative;
-            padding: 20px 0;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--border);
-            transform: translateX(-50%);
-        }
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: start;
-            padding-bottom: 56px;
-        }
-        .timeline-item:last-child { padding-bottom: 0; }
-        .timeline-left {
-            text-align: right;
-            padding-right: 48px;
-        }
-        .timeline-left .tl-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-        .timeline-left .tl-org {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--accent);
-            margin-bottom: 2px;
-        }
-        .timeline-left .tl-date {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-        .timeline-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 3px solid var(--bg-primary);
-            margin-top: 6px;
-            position: relative;
-            z-index: 1;
-        }
-        .timeline-right { padding-left: 48px; }
-        .timeline-details {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px 20px 20px 36px;
-            transition: all 0.3s ease;
-            list-style: none;
-        }
-        .timeline-details:hover {
-            box-shadow: 0 8px 32px var(--shadow-hover);
-            border-color: var(--accent);
-        }
-        .timeline-details li {
-            font-size: 0.93rem;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-            position: relative;
-        }
-        .timeline-details li:last-child { margin-bottom: 0; }
-        .timeline-details li::before {
-            content: '→';
-            position: absolute;
-            left: -20px;
-            color: var(--accent);
-        }
-
-        /* Timeline reveal */
-        .reveal-timeline {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-timeline.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-timeline .timeline-left {
-            opacity: 0;
-            transform: translateX(-30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal-timeline .timeline-right {
-            opacity: 0;
-            transform: translateX(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal-timeline.visible .timeline-left,
-        .reveal-timeline.visible .timeline-right {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-timeline.visible .timeline-left { transition-delay: 0.1s; }
-        .reveal-timeline.visible .timeline-right { transition-delay: 0.2s; }
-
-        @media (max-width: 768px) {
-            .timeline::before { left: 16px; }
-            .timeline-item {
-                grid-template-columns: 1fr;
-                padding-left: 36px;
-                padding-bottom: 40px;
-                position: relative;
-            }
-            .timeline-left {
-                text-align: left;
-                padding-right: 0;
-                margin-bottom: 12px;
-            }
-            .timeline-dot {
-                position: absolute;
-                left: -7px;
-                top: 6px;
-                margin-top: 0;
-            }
-            .timeline-right { padding-left: 0; }
-            .reveal-timeline .timeline-left,
-            .reveal-timeline .timeline-right {
-                transform: translateX(-30px);
-            }
-            .reveal-timeline.visible .timeline-right {
-                transform: translateX(0);
-            }
-        }
-
-        /* ===== PROJECTS ===== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 24px;
-        }
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .project-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 48px var(--shadow-hover);
-            border-color: var(--accent);
-        }
-        .project-image {
-            height: 200px;
-            background: var(--tag-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            font-weight: 600;
-            color: var(--accent);
-            opacity: 0.4;
-            position: relative;
-            overflow: hidden;
-        }
-        .project-image::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 60%;
-            background: linear-gradient(transparent, var(--card-bg));
-        }
-        .project-body {
-            padding: 28px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .project-body h3 {
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-        }
-        .project-desc {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            flex: 1;
-        }
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-        .project-tech span {
-            padding: 4px 12px;
-            border-radius: 100px;
-            background: var(--tag-bg);
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-        .project-meta {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
-        .project-meta strong { color: var(--text-secondary); }
-
-        /* ===== RESEARCH INTERESTS ===== */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        .research-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px 24px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .research-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px var(--shadow-hover);
-            border-color: var(--accent);
-        }
-        .research-card-icon {
-            font-size: 1.8rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-        .research-card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-        @media (max-width: 768px) {
-            .research-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 480px) {
-            .research-grid { grid-template-columns: 1fr; }
-        }
-
-        /* ===== CONTACT ===== */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-        .contact-info h3 {
-            font-size: 1.3rem;
-            margin-bottom: 16px;
-        }
-        .contact-info p {
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            font-size: 1rem;
-        }
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 8px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-        .contact-link:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateX(4px);
-        }
-        .contact-link-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .contact-link-icon svg {
-            width: 20px;
-            height: 20px;
-            fill: var(--text-secondary);
-            transition: fill 0.3s ease;
-        }
-        .contact-link:hover .contact-link-icon svg {
-            fill: var(--accent);
-        }
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .contact-form input,
-        .contact-form textarea {
-            padding: 14px 16px;
-            border-radius: 8px;
-            border: 1.5px solid var(--input-border);
-            background: var(--input-bg);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(107,104,94,0.15);
-        }
-        .contact-form textarea {
-            min-height: 140px;
-            resize: vertical;
-        }
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: var(--text-muted);
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-        footer p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 16px;
-        }
-        .footer-links a {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-        }
-        .footer-links a:hover { color: var(--accent); }
-
-        /* ===== REVEAL ANIMATIONS ===== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-35px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(35px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-right.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.95);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-scale.visible {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* Stagger children */
-        .stagger-children > * {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .stagger-children.visible > *:nth-child(1) { transition-delay: 0s; }
-        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.12s; }
-        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.24s; }
-        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.36s; }
-        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.48s; }
-        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; }
-        .stagger-children.visible > * {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .about-grid { gap: 40px; }
-            .contact-grid { gap: 40px; }
-        }
-        @media (max-width: 768px) {
-            .section { padding: 72px 0; }
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                flex-direction: column;
-                background: var(--card-bg);
-                border-left: 1px solid var(--border);
-                padding: 80px 32px 32px;
-                gap: 20px;
-                transition: right 0.3s ease;
-                z-index: 999;
-            }
-            .nav-links.active { right: 0; }
-            .nav-links a { font-size: 1.1rem; }
-            .hamburger { display: flex; z-index: 1001; }
-            .about-layout {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-            .skills-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .reveal-right { transform: translateX(-35px); }
-            .reveal-right.visible { transform: translateX(0); }
-            .hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
-            .hero-cta { flex-direction: column; align-items: center; }
-            .hero-cta .btn { width: 100%; max-width: 280px; justify-content: center; }
-        }
-        @media (max-width: 480px) {
-            .section { padding: 56px 0; }
-            .container { padding: 0 16px; }
-            .timeline-content { padding: 20px; }
-            .project-body { padding: 20px; }
-        }
-
-        /* ===== TOAST ===== */
-        .toast {
-            position: fixed;
-            bottom: 32px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            z-index: 9999;
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            box-shadow: 0 8px 32px var(--shadow-hover);
-        }
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        .toast.success { border-color: #4CAF50; }
-        .toast.error { border-color: #f44336; }
-        .toast.success .toast-icon { color: #4CAF50; margin-right: 8px; }
-        .toast.error .toast-icon { color: #f44336; margin-right: 8px; }
-
-        /* ===== UTILITY ===== */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0,0,0,0);
-            white-space: nowrap;
-            border: 0;
-        }
-        #backToTop {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    z-index: 999;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: var(--bg-primary);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-    transition: all 0.3s ease;
-}
-#backToTop.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-#backToTop:hover {
-    background: var(--accent-hover);
-    transform: translateY(-3px);
-}
-#backToTop svg { width: 18px; height: 18px; }
-
-        /* ===== READING PROGRESS BAR ===== */
-        #readingProgress {
-            position: fixed;
-            top: 0; left: 0;
-            width: 0%;
-            height: 3px;
-            background: var(--accent);
-            z-index: 10000;
-            transition: width 0.1s linear;
-            border-radius: 0 2px 2px 0;
-        }
-
-        /* ===== PROJECT MODAL ===== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 5000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-        }
-        .modal-overlay.open { opacity: 1; visibility: visible; }
-        .modal {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            max-width: 680px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
-            transform: translateY(24px) scale(0.97);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-        .modal-overlay.open .modal { transform: translateY(0) scale(1); }
-        .modal-image {
-            width: 100%; height: 220px;
-            background: var(--bg-secondary);
-            border-radius: 16px 16px 0 0;
-            overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 3rem; font-weight: 700;
-            color: var(--text-muted);
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .modal-image img { width: 100%; height: 100%; object-fit: cover; }
-        .modal-body { padding: 32px; }
-        .modal-close {
-            position: absolute; top: 16px; right: 16px;
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-primary);
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem;
-            transition: all 0.2s ease;
-            z-index: 1;
-        }
-        .modal-close:hover { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
-        .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
-        .modal-status {
-            display: inline-block; font-size: 0.8rem;
-            padding: 3px 10px; border-radius: 100px;
-            background: var(--tag-bg); color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-        .modal-desc { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
-        .modal-section-label {
-            font-size: 0.75rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--text-muted); margin-bottom: 8px; margin-top: 20px;
-        }
-        .modal-tech { display: flex; flex-wrap: wrap; gap: 8px; }
-        .modal-tech span {
-            padding: 4px 12px; border-radius: 100px;
-            background: var(--tag-bg); font-size: 0.8rem; color: var(--text-secondary);
-        }
-        .modal-meta-grid { display: grid; gap: 12px; margin-top: 8px; }
-        .modal-meta-item {
-            background: var(--bg-secondary); border-radius: 10px;
-            padding: 14px 16px; font-size: 0.875rem;
-            color: var(--text-secondary); line-height: 1.6;
-        }
-        .modal-meta-item strong {
-            color: var(--accent); display: block; margin-bottom: 4px;
-            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;
-        }
-        .project-view-btn {
-            margin-top: 16px;
-            padding: 8px 20px;
-            border-radius: 8px;
-            border: 1.5px solid var(--border);
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            font-family: 'Inter', sans-serif;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            width: 100%;
-        }
-        .project-view-btn:hover { border-color: var(--accent); color: var(--accent); }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="readingProgress"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ===== PROFILE PHOTO LIGHTBOX ===== -->
-    <div id="photoLightbox" style="
-        position:fixed;inset:0;z-index:9999;
-        background:rgba(0,0,0,0.88);
-        display:flex;align-items:center;justify-content:center;
-        opacity:0;visibility:hidden;
-        transition:opacity 0.35s ease,visibility 0.35s ease;
-        backdrop-filter:blur(6px);cursor:zoom-out;
-    ">
-        <img src="newer.png" alt="Odong Stephen" id="lightboxImg" style="
-            max-width:90vw;max-height:90vh;
-            border-radius:16px;
-            box-shadow:0 24px 80px rgba(0,0,0,0.6);
-            transform:scale(0.88);
-            transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
-            cursor:default;
-        " onclick="event.stopPropagation()">
-        <button onclick="closeLightbox()" style="
-            position:absolute;top:20px;right:24px;
-            background:rgba(255,255,255,0.15);
-            border:1px solid rgba(255,255,255,0.3);
-            border-radius:50%;width:44px;height:44px;
-            color:#fff;font-size:1.3rem;cursor:pointer;
-            display:flex;align-items:center;justify-content:center;
-            transition:background 0.2s ease;
-        " onmouseover="this.style.background='rgba(255,255,255,0.28)'"
-           onmouseout="this.style.background='rgba(255,255,255,0.15)'">&#x2715;</button>
-    </div>
-
-    <!-- ===== NAVIGATION ===== -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <a href="#" class="nav-logo" onclick="openLightbox(event)" title="Click to view photo" style="cursor:zoom-in;"><img src="newer.png" alt="Odong Stephen"></a>
+    <header class="site-header" id="siteHeader">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="brand">
+                <button type="button" class="avatar-btn" id="avatarBtn" aria-label="View photo of Odong Stephen" title="Click to view photo">
+                    <img src="newer.png" alt="" width="1600" height="1200">
+                </button>
+                <a href="#hero" class="brand-name">Odong Stephen</a>
+            </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -1209,935 +60,396 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
-                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
-                <button id="hamburger" class="hamburger" aria-label="Toggle navigation menu">
-                    <span></span><span></span><span></span>
+                <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- ===== HERO ===== -->
-    <section id="hero" class="hero">
-        <div class="hero-overlay"></div>
-        <div id="threeContainer" class="hero-three-bg"></div>
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Biomedical Engineering · MUST, Uganda
-            </div>
-            <h1 class="hero-title">
-                <span class="static-headline">Engineering Health.</span>
-                <span class="rotating-wrapper">
-                    <span id="typedHeadline"></span>
-                </span>
-            </h1>
-            <p class="hero-tagline" id="heroTagline">Designing technologies that bring quality healthcare to underserved communities.</p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                <a href="odong.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Access CV</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">About Me</h2>
-            <div class="about-layout">
-                <div class="about-text">
-                    <p class="reveal">
-                        Growing up in Northern Uganda, I saw how limited healthcare access affects entire communities — and that reality set my path. From Mbarara University of Science and Technology, I'm building technologies that bridge the gap between medical innovation and the communities that need them most.
-                    </p>
-                    <p class="reveal">
-                        As a Biomedical Engineering student, I work across medical imaging, AI, AR/VR for education, and telemedicine — always asking: <em>How can technology make quality healthcare accessible to everyone, regardless of where they live?</em>
-                    </p>
-                    <div class="about-quote reveal">
-                        <p>"Building technologies that improve healthcare access and outcomes in underserved communities — starting with Uganda, reaching the world."</p>
-                        <cite>— Odong Stephen</cite>
+    <main id="main">
+        <section id="hero" class="hero">
+            <div class="container">
+                <p class="eyebrow">Biomedical Engineering · MUST, Uganda</p>
+                <h1 class="hero-title">
+                    <span class="static-headline">Engineering Health.</span>
+                    <span class="rotator" id="headlineRotator">
+                        <span class="is-active">Building Impact.</span>
+                        <span>For a Healthier Africa.</span>
+                        <span>Where Care Meets Code.</span>
+                        <span>One Solution at a Time.</span>
+                        <span>The Future of Health, Built Today.</span>
+                    </span>
+                </h1>
+                <div class="hero-tagline rotator" id="taglineRotator">
+                    <p class="is-active">Designing technologies that bring quality healthcare to underserved communities.</p>
+                    <p>Biomedical Engineering Student · Health-Tech Innovator · Future Researcher</p>
+                    <p>From Mbarara to the world — building real solutions for real health challenges.</p>
+                    <p>Medical imaging, AI, AR/VR, and digital health — engineering a healthier tomorrow.</p>
+                    <p>Passionate about using technology to close the healthcare gap in Uganda and beyond.</p>
+                </div>
+                <div class="hero-foot">
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                        <a href="odong.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-text">Access CV</a>
                     </div>
-                </div>
-                <div class="about-image reveal">
-                    <img src="updated-profile.png" alt="Odong Stephen" style="width:100%;height:100%;object-fit:cover;">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="section" style="background: var(--bg-secondary);">
-        <div class="container">
-            <h2 class="section-title section-title-center reveal">Skills &amp; Expertise</h2>
-            <div class="skills-grid stagger-children" id="skillsGrid">
-                <div class="skill-card">
-                    <div class="skill-card-icon">⚙</div>
-                    <h3>Engineering</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">MATLAB &amp; Simulink</span>
-                        <span class="skill-tag">SolidWorks</span>
-                        <span class="skill-tag">Circuit Design</span>
-                        <span class="skill-tag">3D Printing</span>
-                        <span class="skill-tag">Signal Processing</span>
-                        <span class="skill-tag">Embedded Systems</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-card-icon">⌨</div>
-                    <h3>Software Development</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">HTML/CSS</span>
-                        <span class="skill-tag">Git</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-card-icon">❤</div>
-                    <h3>Healthcare Technology</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Medical Imaging</span>
-                        <span class="skill-tag">Telemedicine</span>
-                        <span class="skill-tag">AI in Healthcare</span>
-                        <span class="skill-tag">AR/VR for MedEd</span>
-                        <span class="skill-tag">Health Informatics</span>
-                        <span class="skill-tag">Medical Devices</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-card-icon">🔬</div>
-                    <h3>Research</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Literature Review</span>
-                        <span class="skill-tag">Experimental Design</span>
-                        <span class="skill-tag">Data Analysis</span>
-                        <span class="skill-tag">Technical Writing</span>
-                        <span class="skill-tag">Research Ethics</span>
-                        <span class="skill-tag">Statistical Analysis</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-card-icon">🛠</div>
-                    <h3>Tools &amp; Platforms</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">SolidWorks</span>
-                        <span class="skill-tag">Arduino</span>
-                        <span class="skill-tag">Colab</span>
-                        <span class="skill-tag">Kaggle</span>
-                        <span class="skill-tag">HuggingFace</span>
+                    <div class="pager" id="heroPager" hidden>
+                        <button type="button" class="icon-btn" id="pagerPrev" aria-label="Previous headline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                        </button>
+                        <span class="pager-count" id="pagerCount" aria-live="polite">1 / 5</span>
+                        <button type="button" class="icon-btn" id="pagerNext" aria-label="Next headline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== EXPERIENCE ===== -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item reveal-timeline">
-                    <div class="timeline-left">
-                        <div class="tl-title">Biomedical Engineering Trainee</div>
-                        <span class="tl-org">Train Biomedics Initiative Uganda</span>
-                        <span class="tl-date">2024 — Present</span>
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">01</p>
+                    <h2 class="section-title" id="about-title">About Me</h2>
+                </header>
+                <div class="about">
+                    <div class="about-text">
+                        <p class="about-lead">
+                            Growing up in Northern Uganda, I saw how limited healthcare access affects entire communities — and that reality set my path. From Mbarara University of Science and Technology, I'm building technologies that bridge the gap between medical innovation and the communities that need them most.
+                        </p>
+                        <p>
+                            As a Biomedical Engineering student, I work across medical imaging, AI, AR/VR for education, and telemedicine — always asking: <em>How can technology make quality healthcare accessible to everyone, regardless of where they live?</em>
+                        </p>
+                        <blockquote class="about-quote">
+                            <p>"Building technologies that improve healthcare access and outcomes in underserved communities — starting with Uganda, reaching the world."</p>
+                            <cite>— Odong Stephen</cite>
+                        </blockquote>
                     </div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-right">
-                        <ul class="timeline-details">
-                            <li>Participating in hands-on training focused on medical equipment management, maintenance, and healthcare technology applications</li>
-                            <li>Gaining practical experience in troubleshooting, preventive maintenance, and safety procedures for biomedical devices</li>
-                            <li>Collaborating with fellow trainees on projects aimed at improving healthcare service delivery through technology</li>
-                            <li>Developing an understanding of healthcare systems, medical device standards, and clinical engineering practices</li>
+                    <div class="about-image">
+                        <img src="updated-profile.png" alt="Odong Stephen" width="1600" height="1200" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">02</p>
+                    <h2 class="section-title" id="skills-title">Skills &amp; Expertise</h2>
+                </header>
+                <div class="skills">
+                    <div class="skill-row">
+                        <h3>Engineering</h3>
+                        <ul class="skill-list">
+                            <li>MATLAB &amp; Simulink</li>
+                            <li>SolidWorks</li>
+                            <li>Circuit Design</li>
+                            <li>3D Printing</li>
+                            <li>Signal Processing</li>
+                            <li>Embedded Systems</li>
                         </ul>
                     </div>
-                </div>
-                <div class="timeline-item reveal-timeline">
-                    <div class="timeline-left">
-                        <div class="tl-title">Research Assistant — VR for Biomedical Engineering Education</div>
-                        <span class="tl-org">Mbarara University of Science and Technology (MUST)</span>
-                        <span class="tl-date">2025 — Present</span>
-                    </div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-right">
-                        <ul class="timeline-details">
-                            <li>Contributing to research exploring the use of virtual reality technologies in healthcare and engineering education, particularly Biomedical Equipment Maintenance training</li>
-                            <li>Supporting the development of immersive learning experiences designed to improve practical skills acquisition</li>
-                            <li>Participating in literature reviews, prototype development, testing, and evaluation of educational technologies</li>
-                            <li>Exploring how emerging technologies can enhance learning outcomes and healthcare training</li>
+                    <div class="skill-row">
+                        <h3>Software Development</h3>
+                        <ul class="skill-list">
+                            <li>Python</li>
+                            <li>JavaScript</li>
+                            <li>React</li>
+                            <li>Node.js</li>
+                            <li>HTML/CSS</li>
+                            <li>Git</li>
                         </ul>
                     </div>
-                </div>
-                <div class="timeline-item reveal-timeline">
-                    <div class="timeline-left">
-                        <div class="tl-title">Volunteer — Community Health &amp; Technology Outreach</div>
-                        <span class="tl-org">Train Biomedics Initiative Uganda</span>
-                        <span class="tl-date">12 Nov 2024</span>
+                    <div class="skill-row">
+                        <h3>Healthcare Technology</h3>
+                        <ul class="skill-list">
+                            <li>Medical Imaging</li>
+                            <li>Telemedicine</li>
+                            <li>AI in Healthcare</li>
+                            <li>AR/VR for MedEd</li>
+                            <li>Health Informatics</li>
+                            <li>Medical Devices</li>
+                        </ul>
                     </div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-right">
-                        <ul class="timeline-details">
-                            <li>Participated in community engagement activities focused on healthcare awareness and technology adoption</li>
-                            <li>Interacted with community members to better understand healthcare challenges and technology needs</li>
-                            <li>Supported initiatives aimed at improving access to healthcare information and services</li>
-                            <li>Advocated for the responsible use of technology to address local healthcare challenges</li>
+                    <div class="skill-row">
+                        <h3>Research</h3>
+                        <ul class="skill-list">
+                            <li>Literature Review</li>
+                            <li>Experimental Design</li>
+                            <li>Data Analysis</li>
+                            <li>Technical Writing</li>
+                            <li>Research Ethics</li>
+                            <li>Statistical Analysis</li>
+                        </ul>
+                    </div>
+                    <div class="skill-row">
+                        <h3>Tools &amp; Platforms</h3>
+                        <ul class="skill-list">
+                            <li>VS Code</li>
+                            <li>GitHub</li>
+                            <li>SolidWorks</li>
+                            <li>Arduino</li>
+                            <li>Colab</li>
+                            <li>Kaggle</li>
+                            <li>HuggingFace</li>
                         </ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="section" style="background: var(--bg-secondary);">
-        <div class="container">
-            <h2 class="section-title section-title-center reveal">Projects</h2>
-            <div class="projects-grid stagger-children" id="projectsGrid">
-                <div class="project-card">
-                    <div class="project-image">
-                         <img src="vr.png" alt="VR for BME Education" style="width:100%;height:100%;object-fit:cover;opacity:1;">
-                    </div>
-                    <div class="project-body">
-                        <h3>VR for BME Education</h3>
-                        <p class="project-desc">
-                            A virtual reality platform designed to enhance biomedical engineering education through immersive 3D simulations. The project aims to make complex anatomical and physiological concepts accessible through interactive VR experiences — especially valuable in resource-constrained learning environments.
+        <section id="experience" class="section" aria-labelledby="experience-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">03</p>
+                    <h2 class="section-title" id="experience-title">Experience</h2>
+                </header>
+                <div class="experience">
+                    <article class="exp">
+                        <div class="exp-meta">
+                            <p class="exp-date">2024 — Present</p>
+                            <p class="exp-org">Train Biomedics Initiative Uganda</p>
+                        </div>
+                        <div>
+                            <h3>Biomedical Engineering Trainee</h3>
+                            <ul class="exp-details">
+                                <li>Participating in hands-on training focused on medical equipment management, maintenance, and healthcare technology applications</li>
+                                <li>Gaining practical experience in troubleshooting, preventive maintenance, and safety procedures for biomedical devices</li>
+                                <li>Collaborating with fellow trainees on projects aimed at improving healthcare service delivery through technology</li>
+                                <li>Developing an understanding of healthcare systems, medical device standards, and clinical engineering practices</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="exp">
+                        <div class="exp-meta">
+                            <p class="exp-date">2025 — Present</p>
+                            <p class="exp-org">Mbarara University of Science and Technology (MUST)</p>
+                        </div>
+                        <div>
+                            <h3>Research Assistant — VR for Biomedical Engineering Education</h3>
+                            <ul class="exp-details">
+                                <li>Contributing to research exploring the use of virtual reality technologies in healthcare and engineering education, particularly Biomedical Equipment Maintenance training</li>
+                                <li>Supporting the development of immersive learning experiences designed to improve practical skills acquisition</li>
+                                <li>Participating in literature reviews, prototype development, testing, and evaluation of educational technologies</li>
+                                <li>Exploring how emerging technologies can enhance learning outcomes and healthcare training</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="exp">
+                        <div class="exp-meta">
+                            <p class="exp-date">12 Nov 2024</p>
+                            <p class="exp-org">Train Biomedics Initiative Uganda</p>
+                        </div>
+                        <div>
+                            <h3>Volunteer — Community Health &amp; Technology Outreach</h3>
+                            <ul class="exp-details">
+                                <li>Participated in community engagement activities focused on healthcare awareness and technology adoption</li>
+                                <li>Interacted with community members to better understand healthcare challenges and technology needs</li>
+                                <li>Supported initiatives aimed at improving access to healthcare information and services</li>
+                                <li>Advocated for the responsible use of technology to address local healthcare challenges</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">04</p>
+                    <h2 class="section-title" id="projects-title">Projects</h2>
+                </header>
+                <div class="projects">
+                    <article class="project">
+                        <div class="project-media">
+                            <img src="vr.png" alt="VR for BME Education" width="1600" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3>VR for BME Education</h3>
+                            <p class="project-desc">
+                                A virtual reality platform designed to enhance biomedical engineering education through immersive 3D simulations. The project aims to make complex anatomical and physiological concepts accessible through interactive VR experiences — especially valuable in resource-constrained learning environments.
+                            </p>
+                            <button type="button" class="link-btn" data-project="vr" aria-haspopup="dialog">
+                                View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                <span class="sr-only">: VR for BME Education</span>
+                            </button>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <div class="project-media">
+                            <img src="telehealth.png" alt="Telehealth Pro" width="1600" height="814" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3>Telehealth Pro</h3>
+                            <p class="project-desc">
+                                A comprehensive telemedicine web application built to address healthcare access challenges in underserved communities. Features secure video consultations, electronic health records management, and an intuitive interface designed for users with varying digital literacy levels.
+                            </p>
+                            <button type="button" class="link-btn" data-project="telehealth" aria-haspopup="dialog">
+                                View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                <span class="sr-only">: Telehealth Pro</span>
+                            </button>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <div class="project-media">
+                            <img src="project.png" alt="ProjectFlow" width="1600" height="900" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3>ProjectFlow</h3>
+                            <p class="project-desc">
+                                A project supervision and management platform designed to streamline MSc and undergraduate research workflows. The system helps students organize milestones, track progress, manage documentation, and maintain effective communication with supervisors through a centralized digital workspace.
+                            </p>
+                            <button type="button" class="link-btn" data-project="projectflow" aria-haspopup="dialog">
+                                View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                <span class="sr-only">: ProjectFlow</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="research" class="section" aria-labelledby="research-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">05</p>
+                    <h2 class="section-title" id="research-title">Research Interests</h2>
+                </header>
+                <ul class="research-list">
+                    <li><h3>Medical Imaging</h3></li>
+                    <li><h3>Artificial Intelligence in Healthcare</h3></li>
+                    <li><h3>Digital Health</h3></li>
+                    <li><h3>Augmented &amp; Virtual Reality</h3></li>
+                    <li><h3>Medical Devices</h3></li>
+                    <li><h3>Clinical Engineering</h3></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container section-grid">
+                <header class="section-head">
+                    <p class="eyebrow" aria-hidden="true">06</p>
+                    <h2 class="section-title" id="contact-title">Get in Touch</h2>
+                </header>
+                <div class="contact">
+                    <div class="contact-info">
+                        <h3>Let's Build Something That Matters</h3>
+                        <p>
+                            I'm always open to collaborations, research opportunities, and conversations about healthcare technology. Whether you're working on a health-tech project, exploring biomedical research, or want to discuss how technology can improve healthcare access in Uganda — let's talk.
                         </p>
-                        <button class="project-view-btn" onclick="openModal('vr')">View Details →</button>
+                        <ul class="contact-links">
+                            <li>
+                                <a href="tel:+256760146235">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                                    +256 760 146 235
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:stephenodong849@gmail.com">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 4l-8 5-8-5v2l8 5 8-5V8z"/></svg>
+                                    stephenodong849@gmail.com
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/odong-stephen-87733129b" target="_blank" rel="noopener noreferrer">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    LinkedIn
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/Stephstar" target="_blank" rel="noopener noreferrer">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                    GitHub
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/Stevicnet" target="_blank" rel="noopener noreferrer">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                    X (Twitter)
+                                </a>
+                            </li>
+                        </ul>
                     </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="telehealth.png" alt="Telehealth Pro" style="width:100%;height:100%;object-fit:cover;opacity:1;">
-                    </div>
-                    <div class="project-body">
-                        <h3>Telehealth Pro</h3>
-                        <p class="project-desc">
-                            A comprehensive telemedicine web application built to address healthcare access challenges in underserved communities. Features secure video consultations, electronic health records management, and an intuitive interface designed for users with varying digital literacy levels.
-                        </p>
-                        <button class="project-view-btn" onclick="openModal('telehealth')">View Details →</button>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                         <img src="project.png" alt="Telehealth Pro" style="width:100%;height:100%;object-fit:cover;opacity:1;">
-                    </div>
-                    <div class="project-body">
-                        <h3>ProjectFlow</h3>
-                        <p class="project-desc">
-                            A project supervision and management platform designed to streamline MSc and undergraduate research workflows. The system helps students organize milestones, track progress, manage documentation, and maintain effective communication with supervisors through a centralized digital workspace.
-                        </p>
-                        <button class="project-view-btn" onclick="openModal('projectflow')">View Details →</button>
-                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="field">
+                            <label for="formName">Your Name</label>
+                            <input type="text" name="name" id="formName" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="formEmail">Your Email</label>
+                            <input type="email" name="email" id="formEmail" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="formSubject">Subject <span class="optional">(optional)</span></label>
+                            <input type="text" name="_subject" id="formSubject">
+                        </div>
+                        <div class="field">
+                            <label for="formMessage">Your Message</label>
+                            <textarea name="message" id="formMessage" required></textarea>
+                        </div>
+                        <div class="form-foot">
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- ===== RESEARCH INTERESTS ===== -->
-    <section id="research" class="section">
-        <div class="container">
-            <h2 class="section-title section-title-center reveal">Research Interests</h2>
-            <div class="research-grid stagger-children" id="researchGrid">
-                <div class="research-card">
-                    <span class="research-card-icon">🩻</span>
-                    <h3>Medical Imaging</h3>
-                </div>
-                <div class="research-card">
-                    <span class="research-card-icon">🧠</span>
-                    <h3>Artificial Intelligence in Healthcare</h3>
-                </div>
-                <div class="research-card">
-                    <span class="research-card-icon">📱</span>
-                    <h3>Digital Health</h3>
-                </div>
-                <div class="research-card">
-                    <span class="research-card-icon">🥽</span>
-                    <h3>Augmented &amp; Virtual Reality</h3>
-                </div>
-                <div class="research-card">
-                    <span class="research-card-icon">🫀</span>
-                    <h3>Medical Devices</h3>
-                </div>
-                <div class="research-card">
-                    <span class="research-card-icon">🔧</span>
-                    <h3>Clinical Engineering</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title reveal">Get in Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3 class="reveal">Let's Build Something That Matters</h3>
-                    <p class="reveal">
-                        I'm always open to collaborations, research opportunities, and conversations about healthcare technology. Whether you're working on a health-tech project, exploring biomedical research, or want to discuss how technology can improve healthcare access in Uganda — let's talk.
-                    </p>
-                    <div class="contact-links reveal">
-                        <a href="tel:+256760146235" class="contact-link">
-                            <span class="contact-link-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-                            </span>
-                            +256 760 146 235
-                        </a>
-                        <a href="mailto:stephenodong849@gmail.com" class="contact-link">
-                            <span class="contact-link-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 4l-8 5-8-5v2l8 5 8-5V8z"/></svg>
-                            </span>
-                            stephenodong849@gmail.com
-                        </a>
-                        <a href="https://www.linkedin.com/in/odong-stephen-87733129b" target="_blank" rel="noopener noreferrer" class="contact-link">
-                            <span class="contact-link-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                            </span>
-                            LinkedIn
-                        </a>
-                        <a href="https://github.com/Stephstar" target="_blank" rel="noopener noreferrer" class="contact-link">
-                            <span class="contact-link-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                            </span>
-                            GitHub
-                        </a>
-                        <a href="https://x.com/Stevicnet" target="_blank" rel="noopener noreferrer" class="contact-link">
-                            <span class="contact-link-icon">
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </span>
-                            X (Twitter)
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <input type="text" name="name" id="formName" placeholder="Your Name" required aria-label="Your Name" class="reveal">
-                    <input type="email" name="email" id="formEmail" placeholder="Your Email" required aria-label="Your Email" class="reveal">
-                    <input type="text" name="_subject" id="formSubject" placeholder="Subject" aria-label="Subject" class="reveal">
-                    <textarea name="message" id="formMessage" placeholder="Your Message" required aria-label="Your Message" class="reveal"></textarea>
-                    <button type="submit" class="btn btn-primary reveal" style="align-self: flex-start;">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-    <!-- ===== PROJECT MODAL ===== -->
-    <div class="modal-overlay" id="projectModal">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal()">&#x2715;</button>
-            <div class="modal-image" id="modalImage"></div>
-            <div class="modal-body">
-                <h2 class="modal-title" id="modalTitle"></h2>
-                <span class="modal-status" id="modalStatus"></span>
-                <p class="modal-desc" id="modalDesc"></p>
-                <p class="modal-section-label">Tech Stack</p>
-                <div class="modal-tech" id="modalTech"></div>
-                <p class="modal-section-label">Problem &middot; Impact &middot; Lesson</p>
-                <div class="modal-meta-grid" id="modalMeta"></div>
-            </div>
-        </div>
-    </div>
-
-    <button id="backToTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-</button>
-    <!-- ===== TOAST ===== -->
-    <div id="toast" class="toast">
-        <span class="toast-icon">✓</span>
-        <span class="toast-message"></span>
-    </div>
-
-    <!-- ===== FOOTER ===== -->
-    <footer>
-        <div class="container">
-            <div class="footer-links">
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <nav class="footer-links" aria-label="Footer navigation">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
                 <a href="#research">Research</a>
                 <a href="#contact">Contact</a>
-            </div>
+            </nav>
             <p>&copy; <span id="currentYear"></span> Odong Stephen. Built with purpose — engineering healthcare for underserved communities.</p>
         </div>
     </footer>
 
-    <script>
-        /* ===== 3D BACKGROUND (DNA HELIX) ===== */
-        (function() {
-            const container = document.getElementById('threeContainer');
-            if (!container) return;
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
 
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    <dialog class="project-dialog" id="projectModal" aria-labelledby="modalTitle">
+        <button type="button" class="icon-btn dialog-close" data-close aria-label="Close project details">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="dialog-image" id="modalImage"></div>
+        <div class="dialog-body">
+            <p class="eyebrow dialog-status" id="modalStatus"></p>
+            <h2 class="dialog-title" id="modalTitle"></h2>
+            <p class="dialog-desc" id="modalDesc"></p>
+            <p class="eyebrow dialog-label">Tech Stack</p>
+            <ul class="skill-list dialog-tech" id="modalTech"></ul>
+            <p class="eyebrow dialog-label">Problem &middot; Impact &middot; Lesson</p>
+            <dl class="dialog-meta" id="modalMeta"></dl>
+        </div>
+    </dialog>
 
-            renderer.setSize(container.clientWidth, container.clientHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.setClearColor(0x000000, 0);
-            container.appendChild(renderer.domElement);
+    <dialog class="lightbox" id="photoLightbox" aria-label="Photo of Odong Stephen">
+        <img src="newer.png" alt="Odong Stephen" width="1600" height="1200" loading="lazy">
+        <button type="button" class="icon-btn dialog-close" data-close aria-label="Close photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </dialog>
 
-            camera.position.set(0, 0.5, 12);
-
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-            scene.add(ambientLight);
-
-            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-            dirLight.position.set(5, 10, 7);
-            scene.add(dirLight);
-            const dirLight2 = new THREE.DirectionalLight(0xffffff, 0.3);
-            dirLight2.position.set(-5, -5, -7);
-            scene.add(dirLight2);
-
-            function getThemeColors() {
-                const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-                return {
-                    accent: new THREE.Color(dark ? 0xBDBBB2 : 0x6B685E),
-                    secondary: new THREE.Color(dark ? 0xAFACA1 : 0x4A4843),
-                    glow: new THREE.Color(dark ? 0xC9C8BF : 0x8A887E)
-                };
-            }
-
-            const colors = getThemeColors();
-            const dnaGroup = new THREE.Group();
-            const helixRadius = 2.2;
-            const helixHeight = 6;
-            const turns = 3;
-            const steps = 60;
-            const particlesCount = Math.min(400, Math.floor(window.innerWidth / 3));
-
-            const sphereMat1 = new THREE.MeshStandardMaterial({
-                color: colors.accent, emissive: colors.accent,
-                emissiveIntensity: 0.2, roughness: 0.3, metalness: 0.1
-            });
-            const sphereMat2 = new THREE.MeshStandardMaterial({
-                color: colors.secondary, emissive: colors.secondary,
-                emissiveIntensity: 0.15, roughness: 0.4, metalness: 0.1
-            });
-            const connectMat = new THREE.MeshStandardMaterial({
-                color: colors.accent, emissive: colors.accent,
-                emissiveIntensity: 0.05, transparent: true, opacity: 0.25, roughness: 0.5
-            });
-            const tubeMat = new THREE.MeshStandardMaterial({
-                color: colors.accent, emissive: colors.accent,
-                emissiveIntensity: 0.1, transparent: true, opacity: 0.2, roughness: 0.4
-            });
-
-            const s1Geo = new THREE.SphereGeometry(0.18, 10, 10);
-            const s2Geo = new THREE.SphereGeometry(0.15, 10, 10);
-
-            for (let i = 0; i <= steps; i++) {
-                const t = i / steps;
-                const angle = t * Math.PI * 2 * turns;
-                const y = -helixHeight / 2 + t * helixHeight;
-                const x1 = helixRadius * Math.cos(angle);
-                const z1 = helixRadius * Math.sin(angle);
-                const x2 = helixRadius * Math.cos(angle + Math.PI);
-                const z2 = helixRadius * Math.sin(angle + Math.PI);
-
-                const s1 = new THREE.Mesh(s1Geo, sphereMat1);
-                s1.position.set(x1, y, z1);
-                dnaGroup.add(s1);
-                const s2 = new THREE.Mesh(s2Geo, sphereMat2);
-                s2.position.set(x2, y, z2);
-                dnaGroup.add(s2);
-
-                if (i % 3 === 0) {
-                    const dx = x2 - x1, dz = z2 - z1;
-                    const len = Math.sqrt(dx * dx + dz * dz);
-                    if (len > 0.01) {
-                        const c = new THREE.Mesh(
-                            new THREE.CylinderGeometry(0.025, 0.025, len, 4),
-                            connectMat
-                        );
-                        c.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
-                        c.quaternion.setFromUnitVectors(
-                            new THREE.Vector3(0, 1, 0),
-                            new THREE.Vector3(dx, 0, dz).normalize()
-                        );
-                        dnaGroup.add(c);
-                    }
-                }
-            }
-
-            for (let strand = 0; strand < 2; strand++) {
-                for (let i = 0; i < steps; i++) {
-                    const t1 = i / steps, t2 = (i + 1) / steps;
-                    const a1 = t1 * Math.PI * 2 * turns;
-                    const a2 = t2 * Math.PI * 2 * turns;
-                    const y1 = -helixHeight / 2 + t1 * helixHeight;
-                    const y2 = -helixHeight / 2 + t2 * helixHeight;
-                    const off = strand * Math.PI;
-                    const x1 = helixRadius * Math.cos(a1 + off);
-                    const z1 = helixRadius * Math.sin(a1 + off);
-                    const x2 = helixRadius * Math.cos(a2 + off);
-                    const z2 = helixRadius * Math.sin(a2 + off);
-                    const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
-                    const len = Math.sqrt(dx * dx + dy * dy + dz * dz);
-                    if (len > 0.01) {
-                        const c = new THREE.Mesh(
-                            new THREE.CylinderGeometry(0.035, 0.035, len, 4),
-                            tubeMat
-                        );
-                        c.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
-                        c.quaternion.setFromUnitVectors(
-                            new THREE.Vector3(0, 1, 0),
-                            new THREE.Vector3(dx, dy, dz).normalize()
-                        );
-                        dnaGroup.add(c);
-                    }
-                }
-            }
-
-            dnaGroup.rotation.x = 0.3;
-            dnaGroup.position.y = -1.2;
-            scene.add(dnaGroup);
-
-            const pGeo = new THREE.BufferGeometry();
-            const pos = new Float32Array(particlesCount * 3);
-            const col = new Float32Array(particlesCount * 3);
-            for (let i = 0; i < particlesCount; i++) {
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-                const r = 4 + Math.random() * 4;
-                pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                pos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-                pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-                const c = colors.accent.clone().lerp(colors.secondary, Math.random());
-                col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-            }
-            pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
-            const pMat = new THREE.PointsMaterial({
-                size: 0.07, vertexColors: true, transparent: true,
-                opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false
-            });
-            const particles = new THREE.Points(pGeo, pMat);
-            scene.add(particles);
-
-            function animate() {
-                requestAnimationFrame(animate);
-                dnaGroup.rotation.y += 0.003;
-                particles.rotation.y += 0.0004;
-                renderer.render(scene, camera);
-            }
-            animate();
-
-            function onResize() {
-                const w = container.clientWidth;
-                const h = container.clientHeight;
-                if (w === 0 || h === 0) return;
-                camera.aspect = w / h;
-                camera.updateProjectionMatrix();
-                renderer.setSize(w, h);
-            }
-            window.addEventListener('resize', onResize);
-
-            const themeObserver = new MutationObserver(function() {
-                const c = getThemeColors();
-                sphereMat1.color.copy(c.accent);
-                sphereMat1.emissive.copy(c.accent);
-                sphereMat2.color.copy(c.secondary);
-                sphereMat2.emissive.copy(c.secondary);
-                connectMat.color.copy(c.accent);
-                connectMat.emissive.copy(c.accent);
-                tubeMat.color.copy(c.accent);
-                tubeMat.emissive.copy(c.accent);
-                const p = particles.geometry.attributes.position.array;
-                const cols = particles.geometry.attributes.color.array;
-                for (let i = 0; i < particlesCount; i++) {
-                    const mix = c.accent.clone().lerp(c.secondary, Math.random());
-                    cols[i * 3] = mix.r; cols[i * 3 + 1] = mix.g; cols[i * 3 + 2] = mix.b;
-                }
-                particles.geometry.attributes.color.needsUpdate = true;
-            });
-            themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-        })();
-
-        /* ===== THEME TOGGLE ===== */
-        (function() {
-            const html = document.documentElement;
-            const toggle = document.getElementById('themeToggle');
-
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme) {
-                html.setAttribute('data-theme', savedTheme);
-            } else {
-                html.setAttribute('data-theme', 'dark');
-            }
-
-            toggle.addEventListener('click', function() {
-                const current = html.getAttribute('data-theme');
-                const next = current === 'dark' ? 'light' : 'dark';
-                html.setAttribute('data-theme', next);
-                localStorage.setItem('theme', next);
-            });
-        })();
-
-        /* ===== MOBILE MENU ===== */
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-
-        hamburger.addEventListener('click', function() {
-            this.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        /* ===== MOBILE MENU — CLOSE ON OUTSIDE CLICK ===== */
-        document.addEventListener('click', function(e) {
-            if (navLinks.classList.contains('active') &&
-                !navLinks.contains(e.target) &&
-                !hamburger.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            }
-        });
-
-        /* ===== NAVBAR SCROLL EFFECT ===== */
-        const navbar = document.getElementById('navbar');
-
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        /* ===== CURRENT YEAR ===== */
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-        /* ===== SCROLL REVEAL (toggle on both directions) ===== */
-        var revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-timeline');
-
-        var revealObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    var parent = entry.target.closest('.stagger-children');
-                    if (parent) parent.classList.add('visible');
-                } else {
-                    entry.target.classList.remove('visible');
-                    var parent = entry.target.closest('.stagger-children');
-                    if (parent) parent.classList.remove('visible');
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
-
-        revealElements.forEach(function(el) {
-            revealObserver.observe(el);
-        });
-
-        document.querySelectorAll('.stagger-children').forEach(function(el) {
-            revealObserver.observe(el);
-        });
-
-        /* ===== ACTIVE NAV SECTION ===== */
-        const sections = document.querySelectorAll('section[id]');
-        const navAnchors = document.querySelectorAll('.nav-links a');
-
-        const navObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    navAnchors.forEach(function(a) {
-                        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-                    });
-                }
-            });
-        }, { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' });
-
-        sections.forEach(function(s) { navObserver.observe(s); });
-
-        /* ===== TYPED.JS HERO HEADLINE ===== */
-        new Typed('#typedHeadline', {
-            strings: [
-                'Building Impact.',
-                'For a Healthier Africa.',
-                'Where Care Meets Code.',
-                'One Solution at a Time.',
-                'The Future of Health, Built Today.'
-            ],
-            typeSpeed: 55,
-            backSpeed: 30,
-            backDelay: 2200,
-            startDelay: 400,
-            loop: true,
-            showCursor: true,
-            cursorChar: '|'
-        });
-
-        /* ===== TAGLINE ROTATION ===== */
-        const taglines = [
-            'Designing technologies that bring quality healthcare to underserved communities.',
-            'Biomedical Engineering Student · Health-Tech Innovator · Future Researcher',
-            'From Mbarara to the world — building real solutions for real health challenges.',
-            'Medical imaging, AI, AR/VR, and digital health — engineering a healthier tomorrow.',
-            'Passionate about using technology to close the healthcare gap in Uganda and beyond.'
-        ];
-        let taglineIndex = 0;
-        const taglineEl = document.getElementById('heroTagline');
-        taglineEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-        setInterval(function() {
-            taglineIndex = (taglineIndex + 1) % taglines.length;
-            taglineEl.style.opacity = '0';
-            taglineEl.style.transform = 'translateY(-8px)';
-            setTimeout(function() {
-                taglineEl.textContent = taglines[taglineIndex];
-                taglineEl.style.opacity = '1';
-                taglineEl.style.transform = 'translateY(0)';
-            }, 400);
-        }, 4000);
-
-        /* ===== READING PROGRESS BAR ===== */
-        var progressBar = document.getElementById('readingProgress');
-        window.addEventListener('scroll', function() {
-            var scrollTop = window.scrollY;
-            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
-        });
-
-        /* ===== PROJECT MODAL ===== */
-        var projectData = {
-            vr: {
-                title: 'VR for BME Education',
-                status: 'In Development · Phase 2 of 4',
-                image: 'VR', imgSrc: 'vr.png',
-                desc: 'A virtual reality platform designed to enhance biomedical engineering education through immersive 3D simulations, making complex anatomical concepts accessible in resource-constrained learning environments.',
-                tech: ['Unity', 'C#', 'Oculus Integration', '3D Modeling', 'XR Interaction Toolkit'],
-                problem: 'Limited access to cadavers and expensive lab equipment makes hands-on anatomy education difficult.',
-                impact: 'Making BME education more engaging and accessible, reducing dependence on costly physical resources.',
-                lesson: 'VR in education requires careful pedagogical design, not just technical execution.'
-            },
-            telehealth: {
-                title: 'Telehealth Pro',
-                status: 'Live · Active Development',
-                image: 'TP', imgSrc: 'telehealth.png',
-                desc: 'A comprehensive telemedicine web application featuring secure video consultations and electronic health records, designed for users with varying digital literacy levels in underserved communities.',
-                tech: ['React', 'Node.js', 'WebRTC', 'PostgreSQL', 'Supabase'],
-                problem: 'Rural patients in Uganda travel long distances for basic consultations, leading to delayed care.',
-                impact: 'Bridges the gap between rural patients and healthcare providers, reducing travel burden significantly.',
-                lesson: 'Offline-first design is non-negotiable in low-connectivity environments.'
-            },
-            projectflow: {
-                title: 'ProjectFlow',
-                status: 'Concept · Early Development',
-                image: 'PF', imgSrc: 'project.png',
-                desc: 'A project supervision platform that streamlines MSc and undergraduate research workflows, helping students organize milestones, track progress, and communicate effectively with supervisors.',
-                tech: ['React', 'Firebase', 'Node.js', 'Project Management'],
-                problem: 'Student research projects suffer from poor organization, missed deadlines, and limited supervisor visibility.',
-                impact: 'Improves tracking, communication, and accountability while reducing administrative overhead.',
-                lesson: 'Powerful tools must stay simple — users need to focus on their research, not on learning software.'
-            }
-        };
-
-        function openModal(key) {
-            var d = projectData[key];
-            if (!d) return;
-            var imgEl = document.getElementById('modalImage');
-            imgEl.innerHTML = d.imgSrc
-                ? '<img src="' + d.imgSrc + '" alt="' + d.title + '">'
-                : d.image;
-            document.getElementById('modalTitle').textContent = d.title;
-            document.getElementById('modalStatus').textContent = d.status;
-            document.getElementById('modalDesc').textContent = d.desc;
-            document.getElementById('modalTech').innerHTML = d.tech.map(function(t) {
-                return '<span>' + t + '</span>';
-            }).join('');
-            document.getElementById('modalMeta').innerHTML = [
-                { label: 'Problem', text: d.problem },
-                { label: 'Impact',  text: d.impact  },
-                { label: 'Lesson',  text: d.lesson  }
-            ].map(function(item) {
-                return '<div class="modal-meta-item"><strong>' + item.label + '</strong>' + item.text + '</div>';
-            }).join('');
-            document.getElementById('projectModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            document.getElementById('projectModal').classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        document.getElementById('projectModal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeLightbox();
-            }
-        });
-
-        /* ===== TOAST ===== */
-        const toast = document.getElementById('toast');
-        const toastMsg = toast.querySelector('.toast-message');
-        const toastIcon = toast.querySelector('.toast-icon');
-        let toastTimer;
-
-        function showToast(message, type) {
-            clearTimeout(toastTimer);
-            toast.className = 'toast';
-            toastMsg.textContent = message;
-            toastIcon.textContent = type === 'success' ? '✓' : '✗';
-            toast.classList.add('show', type);
-            toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 3500);
-        }
-
-        /* ===== CONTACT FORM (FormSubmit AJAX + mailto fallback) ===== */
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            var form = this;
-            var name = document.getElementById('formName').value.trim();
-            var email = document.getElementById('formEmail').value.trim();
-            var subject = document.getElementById('formSubject').value.trim();
-            var message = document.getElementById('formMessage').value.trim();
-
-            if (!name || !email || !message) {
-                showToast('Please fill in all required fields.', 'error');
-                return;
-            }
-
-            var btn = form.querySelector('button[type="submit"]');
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-
-            fetch('https://formsubmit.co/ajax/stephenodong849@gmail.com', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    _subject: subject || 'Portfolio Message',
-                    message: message
-                })
-            })
-            .then(function(r) { return r.json(); })
-            .then(function() {
-                showToast('Message sent! I\'ll get back to you soon.', 'success');
-                form.reset();
-            })
-            .catch(function() {
-                showToast('Opening your email app as fallback...', 'success');
-                var body = 'From: ' + name + ' (' + email + ')\n\n' + message;
-                window.location.href = 'mailto:stephenodong849@gmail.com?subject=' +
-                    encodeURIComponent(subject || 'Portfolio Message') +
-                    '&body=' + encodeURIComponent(body);
-            })
-            .finally(function() {
-                btn.disabled = false;
-                btn.textContent = 'Send Message';
-            });
-        });
-/* ===== BACK TO TOP ===== */
-const backToTop = document.getElementById('backToTop');
-const heroSection = document.getElementById('hero');
-window.addEventListener('scroll', function() {
-    if (window.scrollY > heroSection.offsetHeight) {
-        backToTop.classList.add('visible');
-    } else {
-        backToTop.classList.remove('visible');
-    }
-});
-backToTop.addEventListener('click', function() {
-    // Ripple burst on the button
-    backToTop.style.transform = 'scale(0.88)';
-    setTimeout(function() { backToTop.style.transform = ''; }, 180);
-
-    // Custom eased scroll (much smoother than native smooth)
-    const start = window.scrollY;
-    const duration = Math.min(start * 0.4, 900); // faster from close, slower from far
-    const startTime = performance.now();
-
-    function easeInOutQuart(t) {
-        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-    }
-
-    function step(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        window.scrollTo(0, start * (1 - easeInOutQuart(progress)));
-        if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-});
-        /* ===== NAV CLICK SECTION ANIMATION ===== */
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                var targetId = this.getAttribute('href').substring(1);
-                var target = document.getElementById(targetId);
-                if (!target) return;
-
-                target.scrollIntoView({ behavior: 'smooth' });
-
-                setTimeout(function() {
-                    var reveals = target.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-timeline');
-                    reveals.forEach(function(el) {
-                        el.classList.remove('visible');
-                        void el.offsetWidth;
-                        el.classList.add('visible');
-                    });
-                    var staggers = target.querySelectorAll('.stagger-children');
-                    staggers.forEach(function(el) {
-                        el.classList.remove('visible');
-                        void el.offsetWidth;
-                        el.classList.add('visible');
-                    });
-                }, 650);
-            });
-        });
-
-        /* ===== PROFILE PHOTO LIGHTBOX ===== */
-        function openLightbox(e) {
-            e.preventDefault();
-            var lb = document.getElementById('photoLightbox');
-            var img = document.getElementById('lightboxImg');
-            lb.style.opacity = '1';
-            lb.style.visibility = 'visible';
-            setTimeout(function() { img.style.transform = 'scale(1)'; }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-        function closeLightbox() {
-            var lb = document.getElementById('photoLightbox');
-            var img = document.getElementById('lightboxImg');
-            img.style.transform = 'scale(0.88)';
-            setTimeout(function() {
-                lb.style.opacity = '0';
-                lb.style.visibility = 'hidden';
-                document.body.style.overflow = '';
-            }, 150);
-        }
-        document.getElementById('photoLightbox').addEventListener('click', function(e) {
-            if (e.target === this) closeLightbox();
-        });
-
-        /* ===== OFFLINE STYLES FOR ROTATING TEXT ===== */
-        /* Ensure rotating elements start visible */
-        document.addEventListener('DOMContentLoaded', function() {
-            if (taglineEl) taglineEl.style.opacity = '1';
-        });
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
